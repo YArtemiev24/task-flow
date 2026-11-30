@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - taskflow-network
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - user-service
+      - task-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - taskflow-network
+
+  user-service:
+    build: ./user-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/app
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+    depends_on:
+      - db
+    networks:
+      - taskflow-network
+
+  task-service:
+    build: ./task-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/app
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+      - USER_SERVICE_URL=http://user-service:8081
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8083
+    depends_on:
+      - db
+      - user-service
+      - notification-service
+    networks:
+      - taskflow-network
+
+  notification-service:
+    build: ./notification-service
+    networks:
+      - taskflow-network
+
+volumes:
+  db_data:
+
+networks:
+  taskflow-network:
+    driver: bridge
