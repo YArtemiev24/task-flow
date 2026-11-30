@@ -1,0 +1,19 @@
+docker compose ps
+
+Создать пользователя
+curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Ivan", "email":"ivan@example.com"}'
+
+Список пользователей
+curl http://localhost:8080/api/users
+
+Дать задачу
+curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"ENGLISH ONLY CUZ IAM DUMB", "description":"Docker Compose", "userId":1}'
+
+Задача по ID
+curl http://localhost:8080/api/tasks/1
+
+Уведомления
+docker compose logs notification-service
+
+Проверка на несуществующего пользователя
+curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"Задача для призрака", "description":"Тест", "userId":999}'
