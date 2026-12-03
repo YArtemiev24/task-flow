@@ -1,4 +1,4 @@
-docker compose ps
+docker compose up --build
 
 Создать пользователя
 curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Ivan", "email":"ivan@example.com"}'
