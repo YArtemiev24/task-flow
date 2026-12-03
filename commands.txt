@@ -1,6 +1,6 @@
 docker compose up --build
 
-Создать пользователя
+Создать пользователя (IP назначается пользователям в порядке их добавления)
 curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Ivan", "email":"ivan@example.com"}'
 
 Список пользователей
@@ -15,5 +15,5 @@ curl http://localhost:8080/api/tasks/1
 Уведомления
 docker compose logs notification-service
 
-Проверка на несуществующего пользователя
-curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"Задача для призрака", "description":"Тест", "userId":999}'
+Проверка на несуществующего пользователя (пытаемся дать задачу)
+curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"Task for a ghost", "description":"Text", "userId":999}'
