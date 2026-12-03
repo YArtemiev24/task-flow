@@ -1,4 +1,4 @@
-docker compose up --build
+docker compose up --build (не забудьте зайти в файл проекта task-flow через cd)
 
 Создать пользователя (IP назначается пользователям в порядке их добавления)
 curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Ivan", "email":"ivan@example.com"}'
@@ -7,7 +7,7 @@ curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json"
 curl http://localhost:8080/api/users
 
 Дать задачу
-curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"ENGLISH ONLY CUZ IAM DUMB", "description":"Docker Compose", "userId":1}'
+curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"ENGLISH ONLY CUZ IDK HOW TO ADD RUS", "description":"Docker Compose", "userId":1}'
 
 Задача по ID
 curl http://localhost:8080/api/tasks/1
@@ -16,4 +16,4 @@ curl http://localhost:8080/api/tasks/1
 docker compose logs notification-service
 
 Проверка на несуществующего пользователя (пытаемся дать задачу)
-curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"Task for a ghost", "description":"Text", "userId":999}'
+curl -X POST http://localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"title":"Task for a ghost", "description":"Bravo 6 goin dark", "userId":999}'
